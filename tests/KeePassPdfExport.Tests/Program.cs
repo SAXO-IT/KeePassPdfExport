@@ -232,7 +232,8 @@ namespace KeePassPdfExport.Tests
                 Check("langes Wort getrennt", TextLayout.Wrap(new string('W', 100), style, 100).Count > 5);
                 Check("Absätze", TextLayout.Wrap("a\r\n\r\nb", style, 100).Count == 3);
                 Check("Kürzung", TextLayout.Fit(new string('W', 100), style, 50).Width <= 50);
-                Check("unbekanntes Zeichen ausgeschrieben", TextLayout.Fit("\uE123", style, 1000).Width > 30);
+                // U+FDD0 ist in Unicode dauerhaft unbelegt, keine Schrift enthält dafür ein Zeichen.
+                Check("unbekanntes Zeichen ausgeschrieben", TextLayout.Fit("\uFDD0", style, 1000).Width > 30);
             }
         }
 
