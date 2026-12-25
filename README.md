@@ -28,9 +28,9 @@ Kennwortschutz. TOTP-Einträge erhalten einen QR-Code zum erneuten Einrichten.
 |---|---|---|
 | KeePass | ab 2.60 | ab 2.60 (getestet auch mit 2.57.1) |
 | Laufzeit | .NET Framework 4.8, 64 Bit | Mono ab 6.12 |
-| Sonstiges | [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) empfohlen | fontconfig, Liberation-Schriften |
+| Sonstiges | – | fontconfig, Liberation-Schriften |
 
-WebView2 ist auf aktuellen Windows-Systemen vorinstalliert. Fehlt es, setzt das Plugin die PDF selbst.
+Die PDF entsteht vollständig im Arbeitsspeicher, ohne Browser und ohne Internetzugriff.
 
 ## Installation
 
@@ -110,14 +110,13 @@ Erkannt werden die KeePass-Felder `TimeOtp-*` und das Feld `otp` mit einer `otpa
 im KeeOtp-Format oder mit reinem Base32-Schlüssel. HOTP und Steam lassen sich nicht als TOTP
 übertragen; diese Felder erscheinen unverändert als Text.
 
-## Unterschiede zwischen Windows und Linux
+## Grenzen
 
-Unter Windows setzt Chromium (WebView2) die Seiten, unter Linux das Plugin selbst mit PDFsharp. Das
-Layout ist nahezu gleich. Unter Linux gilt außerdem:
-
-- Verwendet werden nur TrueType-Schriften. Für fehlende Zeichen springt eine andere installierte
-  Schrift ein. Gibt es keine, steht der Codepunkt im Dokument, bei Emoji etwa `[U+1F511]`.
+- Fehlt ein Zeichen in der gewählten Schrift, springt eine andere installierte Schrift ein. Gibt es
+  keine, steht der Codepunkt im Dokument, bei Emoji etwa `[U+1F511]`. Farbige Emoji werden nicht
+  unterstützt.
 - Schriften mit Schreibrichtung von rechts nach links (Arabisch, Hebräisch) werden nicht richtig gesetzt.
+- Unter Linux lassen sich nur TrueType-Schriften verwenden.
 
 ## Selbst bauen
 
@@ -146,11 +145,10 @@ wie `v1.0.0` angelegt, baut der Ablauf alle Pakete und hängt sie dort an.
 Copyright © 2026 Stefan Hartung
 
 KeePassPdfExport steht unter der GNU General Public License, Version 3 oder später, siehe
-[LICENSE.txt](LICENSE.txt). Für die Einbindung des WebView2 SDK gilt eine zusätzliche Erlaubnis nach
-Abschnitt 7, siehe [NOTICE.txt](NOTICE.txt).
+[LICENSE.txt](LICENSE.txt).
 
-Mitgelieferte Bibliotheken stehen unter eigenen Lizenzen. Die Texte liegen im Ordner
-[licenses](licenses) und jedem Paket bei:
+Mitgelieferte Bibliotheken stehen unter eigenen Lizenzen, die mit der GPL vereinbar sind. Einzelheiten
+stehen in [NOTICE.txt](NOTICE.txt), die Texte liegen im Ordner [licenses](licenses) und jedem Paket bei:
 
 | Bibliothek | Lizenz | Windows | Linux |
 |---|---|---|---|
@@ -158,7 +156,6 @@ Mitgelieferte Bibliotheken stehen unter eigenen Lizenzen. Die Texte liegen im Or
 | [BigGustave](licenses/BigGustave.txt) (in PDFsharp) | Unlicense | – | ja |
 | [QRCoder](https://github.com/codebude/QRCoder) | MIT | ja | ja |
 | [.NET-Bibliotheken](https://github.com/dotnet/runtime) | MIT | ja | ja |
-| [Microsoft Edge WebView2 SDK](https://www.nuget.org/packages/Microsoft.Web.WebView2) | BSD-artig, nur kompiliert | ja | – |
 
 KeePassPdfExport ist ein unabhängiges Projekt und nicht mit KeePass oder den genannten Herstellern
 verbunden.

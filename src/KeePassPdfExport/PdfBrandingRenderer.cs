@@ -6,7 +6,6 @@ using System.Collections.Generic;
 using System.IO;
 using PdfSharp.Drawing;
 using PdfSharp.Pdf;
-using PdfSharp.Pdf.IO;
 
 namespace KeePassPdfExport
 {
@@ -16,18 +15,6 @@ namespace KeePassPdfExport
         private const double PointsPerMm = 72.0 / 25.4;
         private const double MinimumSideInsetMm = 7.0;
 
-        /// <summary>Ergänzt ein fertig gesetztes PDF (Ausgabe von WebView2).</summary>
-        public static byte[] Apply(byte[] sourcePdf, PdfExportSettings settings,
-            PdfExportDocumentContext context, PageGeometry geometry, string password)
-        {
-            if (sourcePdf == null || sourcePdf.Length == 0)
-                throw new ArgumentException("PDF-Daten sind leer.", "sourcePdf");
-
-            using (MemoryStream input = new MemoryStream(sourcePdf, false))
-            using (PdfDocument document = PdfReader.Open(input, PdfDocumentOpenMode.Modify))
-                return Finish(document, settings, context, geometry, password);
-        }
-
         /// <summary>Zeichnet die Zusätze auf alle Seiten, verschlüsselt und speichert.</summary>
         public static byte[] Finish(PdfDocument document, PdfExportSettings settings,
             PdfExportDocumentContext context, PageGeometry geometry, string password)
@@ -35,7 +22,8 @@ namespace KeePassPdfExport
             if (!string.IsNullOrWhiteSpace(context.Title))
             {
                 document.Info.Title = context.Title.Trim();
-                ShowTitleInViewer(document);
+                // PDF-Programme zeigen damit den Titel statt des Dateinamens in der Titelleiste.
+                document.ViewerPreferences.DisplayDocTitle = true;
             }
 
             using (XGraphics measure = DirectPdfRenderer.CreateMeasureContext())
@@ -54,22 +42,6 @@ namespace KeePassPdfExport
                 document.Save(output, false);
                 return output.ToArray();
             }
-        }
-
-        /// <summary>PDF-Programme zeigen damit den Titel statt des Dateinamens in der Titelleiste.</summary>
-        private static void ShowTitleInViewer(PdfDocument document)
-        {
-            // Nicht über PdfDocument.ViewerPreferences: PDFsharp scheitert dort an Dokumenten,
-            // die wie die von Chromium bereits solche Vorgaben enthalten.
-            const string key = "/ViewerPreferences";
-            PdfDictionary catalog = document.Internals.Catalog;
-            PdfDictionary preferences = catalog.Elements.GetDictionary(key);
-            if (preferences == null)
-            {
-                preferences = new PdfDictionary(document);
-                catalog.Elements[key] = preferences;
-            }
-            preferences.Elements.SetBoolean("/DisplayDocTitle", true);
         }
 
         private sealed class Styles

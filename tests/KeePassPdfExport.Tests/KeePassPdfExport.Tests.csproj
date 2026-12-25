@@ -28,7 +28,6 @@
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="8.0.2" ExcludeAssets="all" PrivateAssets="all" />
   </ItemGroup>
   <ItemGroup Condition="'$(Variant)' != 'Linux'">
-    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4129.50" />
     <PackageReference Include="PDFsharp-GDI" Version="6.2.4" />
   </ItemGroup>
   <ItemGroup Condition="'$(Variant)' == 'Linux'">

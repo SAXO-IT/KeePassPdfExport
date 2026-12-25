@@ -9,9 +9,7 @@ using PdfSharp.Pdf;
 namespace KeePassPdfExport
 {
     /// <summary>
-    /// Setzt das Blocklayout direkt mit PDFsharp, ohne Browser und ohne Temporärdateien.
-    /// Standard unter Linux; unter Windows Ersatz, wenn die WebView2-Laufzeit fehlt.
-    /// Maße und Schriftgrößen entsprechen dem HTML-Layout in ModernHtmlExporter.
+    /// Setzt das Blocklayout mit PDFsharp, ohne Browser und ohne Temporärdateien.
     /// </summary>
     internal sealed class DirectPdfRenderer
     {

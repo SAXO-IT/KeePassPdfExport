@@ -45,8 +45,6 @@ Invoke-DotNet -Arguments @("build", $project, "-c", "Release", "-p:KeePassDir=$K
 # Nur ausliefern, was das Plugin zur Laufzeit braucht.
 $files = @(
     "KeePassPdfExport.dll",
-    "Microsoft.Web.WebView2.Core.dll",
-    "Microsoft.Web.WebView2.WinForms.dll",
     "PdfSharp-gdi.dll",
     "PdfSharp.System.dll",
     "PdfSharp.Shared.dll",
@@ -63,7 +61,6 @@ $files = @(
 foreach ($name in $files) {
     Copy-Item -LiteralPath (Join-Path $out $name) -Destination $dist
 }
-Copy-Item -LiteralPath (Join-Path $out "runtimes/win-x64/native/WebView2Loader.dll") -Destination $dist
 foreach ($name in @("LICENSE.txt", "NOTICE.txt", "README.md")) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Destination $dist
 }
@@ -76,10 +73,9 @@ Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot "licenses") -Filter *.txt |
 if ($Test) {
     Invoke-DotNet -Arguments @("build", $testProject, "-c", "Release", "-p:KeePassDir=$KeePassDir", "-o", $testOut)
     $exe = Join-Path $testOut "KeePassPdfExport.Tests.exe"
-    & $exe
+    $samples = New-Item -Path (Join-Path $testOut "beispiele") -ItemType Directory
+    & $exe --samples $samples.FullName
     if ($LASTEXITCODE -ne 0) { throw "Tests fehlgeschlagen." }
-    & $exe --webview (Join-Path $testOut "webview2.pdf")
-    if ($LASTEXITCODE -ne 0) { throw "Test mit WebView2 fehlgeschlagen." }
 }
 
 Write-Host "Fertig: $dist" -ForegroundColor Green

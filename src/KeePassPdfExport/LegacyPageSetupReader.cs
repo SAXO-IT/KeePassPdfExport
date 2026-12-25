@@ -49,7 +49,7 @@ namespace KeePassPdfExport
             }
             catch
             {
-                // WebView2 defaults remain in effect for unreadable values.
+                // Plugin defaults remain in effect for unreadable values.
             }
 
             try
@@ -81,7 +81,7 @@ namespace KeePassPdfExport
             }
             catch
             {
-                // No usable default printer: keep WebView2 defaults.
+                // No usable default printer: keep plugin defaults.
             }
 
             return result;

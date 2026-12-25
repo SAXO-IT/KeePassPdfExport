@@ -108,7 +108,7 @@ namespace KeePassPdfExport
                 }
                 catch
                 {
-                    // Native DLLs such as WebView2Loader.dll are expected here too.
+                    // Native DLLs are skipped.
                 }
             }
         }

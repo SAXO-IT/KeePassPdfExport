@@ -18,16 +18,12 @@ namespace KeePassPdfExport.Tests
         private static int _failed;
 
         // Aufruf ohne Parameter: alle Prüfungen.
-        //   --samples ORDNER   zusätzlich Beispiel-PDFs (und unter Windows das HTML) ablegen
-        //   --webview DATEI    nur Windows: vollständigen Weg über WebView2 prüfen
+        //   --samples ORDNER   zusätzlich Beispiel-PDFs ablegen
         [STAThread]
         private static int Main(string[] args)
         {
             try
             {
-                if (args.Length == 2 && args[0] == "--webview") return WebViewCheck.Run(args[1]);
-                if (args.Length == 4 && args[0] == "--brand") return Brand(args[1], args[2], args[3]);
-
                 Otp();
                 Templates();
                 Settings();
@@ -285,7 +281,7 @@ namespace KeePassPdfExport.Tests
                     Check(mode + ": ohne Kennwort nicht lesbar", locked);
                     Check(mode + ": kein Klartext", Encoding.ASCII.GetString(pdf).IndexOf("Musterdatenbank", StringComparison.Ordinal) < 0);
                 }
-                if (sampleDir != null) File.WriteAllBytes(Path.Combine(sampleDir, "direkt-" + mode + ".pdf"), pdf);
+                if (sampleDir != null) File.WriteAllBytes(Path.Combine(sampleDir, "beispiel-" + mode + ".pdf"), pdf);
             }
 
             PdfExportSettings plain = PdfExportSettings.CreateDefault();
@@ -293,22 +289,7 @@ namespace KeePassPdfExport.Tests
             plain.Orientation = "Landscape";
             byte[] landscape = DirectPdfRenderer.Render(entries.GetRange(0, 1), plain, context, PageGeometry.Create(null, plain), null);
             Check("leere Auswahl", DirectPdfRenderer.Render(new List<ExportEntry>(), plain, context, PageGeometry.Create(null, plain), null).Length > 0);
-            if (sampleDir != null)
-            {
-                File.WriteAllBytes(Path.Combine(sampleDir, "direkt-quer.pdf"), landscape);
-                WebViewCheck.WriteHtml(sampleDir, entries, context);
-            }
-        }
-
-        /// <summary>--brand EIN.pdf AUS.pdf portrait|landscape: nur Kopf-/Fußzeile ergänzen.</summary>
-        private static int Brand(string input, string output, string orientation)
-        {
-            PdfExportSettings s = SampleData.CreateBrandedSettings();
-            s.Orientation = orientation;
-            s.Normalize();
-            File.WriteAllBytes(output, PdfBrandingRenderer.Apply(File.ReadAllBytes(input), s,
-                SampleData.CreateContext(), PageGeometry.Create(null, s), null));
-            return 0;
+            if (sampleDir != null) File.WriteAllBytes(Path.Combine(sampleDir, "quer.pdf"), landscape);
         }
     }
 }

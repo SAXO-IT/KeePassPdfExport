@@ -28,13 +28,13 @@ jobs:
           curl.exe -fsSL --retry 5 -o keepass.zip $url
           if ((Get-FileHash keepass.zip).Hash -ne $env:KEEPASS_SHA256) { throw "Falsche Prüfsumme für KeePass" }
           Expand-Archive keepass.zip artifacts-keepass
-      - name: Bauen und testen (mit WebView2)
+      - name: Bauen und testen
         shell: pwsh
         run: .\build.ps1 -KeePassDir "$PWD\artifacts-keepass" -Test
       - uses: actions/upload-artifact@v4
         with:
           name: test-pdf
-          path: artifacts/windows-tests/webview2.pdf
+          path: artifacts/windows-tests/beispiele/*.pdf
       - name: Archiv packen
         shell: pwsh
         run: |

@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
     Zwei Varianten aus einem Quellbaum:
-      Windows (Vorgabe)        x64, Satz mit WebView2, PDFsharp-GDI
-      Linux   -p:Variant=Linux AnyCPU, Satz mit PDFsharp, Schriften über fontconfig
+      Windows (Vorgabe)        x64, PDFsharp-GDI
+      Linux   -p:Variant=Linux AnyCPU, PDFsharp, Schriften über fontconfig
   -->
   <PropertyGroup>
     <Variant Condition="'$(Variant)' == ''">Windows</Variant>
@@ -45,7 +45,6 @@
   </ItemGroup>
 
   <ItemGroup Condition="'$(Variant)' != 'Linux'">
-    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4129.50" />
     <PackageReference Include="PDFsharp-GDI" Version="6.2.4" />
   </ItemGroup>
   <ItemGroup Condition="'$(Variant)' == 'Linux'">

@@ -328,31 +328,18 @@ namespace KeePassPdfExport
         {
             return null; // KeePass hat unter Linux keine Seiteneinrichtung.
         }
+#else
+        private static PdfPageSetup ReadPageSetup()
+        {
+            return LegacyPageSetupReader.ReadCurrent();
+        }
+#endif
 
         private static Task<byte[]> RenderAsync(List<ExportEntry> entries, PdfExportSettings settings,
             PdfExportDocumentContext context, PageGeometry page, string password)
         {
             return Task.Run(() => DirectPdfRenderer.Render(entries, settings, context, page, password));
         }
-#else
-        private static PdfPageSetup ReadPageSetup()
-        {
-            return LegacyPageSetupReader.ReadCurrent();
-        }
-
-        private static async Task<byte[]> RenderAsync(List<ExportEntry> entries, PdfExportSettings settings,
-            PdfExportDocumentContext context, PageGeometry page, string password)
-        {
-            if (!PdfRendererForm.IsRuntimeAvailable())
-                return await Task.Run(() => DirectPdfRenderer.Render(entries, settings, context, page, password));
-
-            string html = ModernHtmlExporter.BuildHtml(entries, settings, context.Title);
-            byte[] raw;
-            using (PdfRendererForm renderer = new PdfRendererForm())
-                raw = await renderer.RenderAsync(html, page);
-            return await Task.Run(() => PdfBrandingRenderer.Apply(raw, settings, context, page, password));
-        }
-#endif
 
         private static string DescribeError(Exception ex)
         {

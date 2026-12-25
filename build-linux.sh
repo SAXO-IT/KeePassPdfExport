@@ -87,10 +87,7 @@ compile -warnaserror+ -target:library -out:"$dist/KeePassPdfExport.dll" -r:"$kee
     "$src"/*.cs "$root/packaging/linux/AssemblyInfo.cs"
 cp "$root/LICENSE.txt" "$root/NOTICE.txt" "$dist/"
 mkdir "$dist/licenses"
-for file in "$root"/licenses/*.txt; do
-    # WebView2 gehört nur zur Windows-Variante.
-    case "$file" in */WebView2*) ;; *) cp "$file" "$dist/licenses/" ;; esac
-done
+cp "$root"/licenses/*.txt "$dist/licenses/"
 cp "$root/packaging/linux/install.sh" "$root/README.md" "$root/dist/linux/"
 
 if [ "$run_tests" = 1 ]; then

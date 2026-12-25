@@ -8,10 +8,10 @@ Die folgenden Punkte beschreiben die Änderungen gegenüber dem letzten internen
 ### Neu
 
 - Linux-Variante für KeePass mit Mono, als RPM für Fedora und AlmaLinux sowie als Archiv mit
-  Installationsskript. Sie setzt das PDF ohne Browser und legt es nur für den Benutzer lesbar ab.
+  Installationsskript. Die PDF ist dort nur für den Benutzer selbst lesbar.
+- Eigener PDF-Satz auf beiden Systemen. WebView2 wird nicht mehr benötigt und nicht mehr mitgeliefert.
 - Einstellungen für Papierformat und Ausrichtung.
 - Option, vor jedem Export den Hauptschlüssel abzufragen.
-- Fehlt unter Windows die WebView2-Laufzeit, übernimmt der eingebaute PDF-Satz den Export.
 - Update-Prüfung über KeePass.
 
 ### Inhalt der PDF
@@ -51,4 +51,3 @@ Die folgenden Punkte beschreiben die Änderungen gegenüber dem letzten internen
 - Die Dialoge passen sich jeder Bildschirmskalierung an und bleiben auf kleinen Bildschirmen bedienbar.
 - Menüs und Symbolleiste werden nur noch bei Änderungen aktualisiert statt ständig im Leerlauf.
 - Die Bibliotheken anderer Plugins werden nicht mehr versehentlich aus dem eigenen Ordner bedient.
-- Ein beendeter WebView2-Prozess blockiert KeePass nicht mehr.
