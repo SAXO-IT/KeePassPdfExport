@@ -1,0 +1,86 @@
+KeePassPdfExport
+Copyright (C) 2026 Stefan Hartung
+
+Dieses Programm ist freie Software. Es darf unter den Bedingungen der GNU
+General Public License, Version 3 oder (nach eigener Wahl) jeder späteren
+Version, weitergegeben und verändert werden (GPL-3.0-or-later). Es wird ohne
+jede Gewährleistung bereitgestellt. Der vollständige Text steht in LICENSE.txt.
+
+Quellcode: https://github.com/SAXO-IT/KeePassPdfExport
+
+KeePassPdfExport ist ein unabhängiges Projekt. Es ist weder mit KeePass noch
+mit den unten genannten Herstellern verbunden und wird von ihnen nicht
+unterstützt. Genannte Marken gehören ihren jeweiligen Inhabern.
+
+
+ZUSÄTZLICHE ERLAUBNIS FÜR WEBVIEW2
+==================================
+
+Die Windows-Variante bindet das Microsoft Edge WebView2 SDK ein, dessen
+Bibliotheken Microsoft unter einer BSD-artigen Lizenz weitergibt, aber nur in
+kompilierter Form. Für den eigenen Code von KeePassPdfExport gilt deshalb:
+
+   Additional permission under GNU GPL version 3 section 7
+
+   If you modify this Program, or any covered work, by linking or combining
+   it with the Microsoft Edge WebView2 SDK (or a modified version of that
+   library), containing parts covered by the terms of the Microsoft Edge
+   WebView2 SDK license, the licensors of this Program grant you additional
+   permission to convey the resulting work.
+
+
+KOMPONENTEN VON DRITTEN
+=======================
+
+Die vollständigen Lizenztexte liegen im Ordner "licenses" bei.
+
+PDFsharp 6.2.4
+   Dateien:   PdfSharp-gdi.dll (Windows), PdfSharp.dll (Linux),
+              PdfSharp.System.dll, PdfSharp.Shared.dll
+   Copyright: (c) 2001-2026 empira Software GmbH, Troisdorf (Cologne Area), Germany
+   Lizenz:    MIT                      licenses/PDFsharp.txt
+   Quelle:    https://github.com/empira/PDFsharp
+   Enthält:   MD5Managed, Copyright (c) Microsoft Corporation,
+              geschrieben von Reid Borsuk und Jenny Zheng
+
+BigGustave (Bestandteil von PdfSharp.dll, nur Linux)
+   Lizenz:    Unlicense (Public Domain) licenses/BigGustave.txt
+
+QRCoder 1.6.0
+   Dateien:   QRCoder.dll
+   Copyright: (c) 2013-2018 Raffael Herrmann
+   Lizenz:    MIT                      licenses/QRCoder.txt
+   Quelle:    https://github.com/codebude/QRCoder
+
+.NET-Bibliotheken
+   Dateien:   Microsoft.Extensions.Logging.Abstractions.dll 8.0.3
+              Microsoft.Extensions.DependencyInjection.Abstractions.dll 8.0.2
+              System.Memory.dll 4.5.5
+              System.Buffers.dll 4.5.1
+              System.Numerics.Vectors.dll 4.5.0
+              System.Runtime.CompilerServices.Unsafe.dll 4.5.3
+              Microsoft.Bcl.AsyncInterfaces.dll 8.0.0 (Windows)
+              System.Threading.Tasks.Extensions.dll 4.5.4 (Windows)
+   Copyright: (c) .NET Foundation and Contributors
+   Lizenz:    MIT                      licenses/dotnet.txt
+   Hinweise:  licenses/dotnet-8.0-third-party-notices.txt
+              licenses/dotnet-4.5-third-party-notices.txt
+   Quelle:    https://github.com/dotnet/runtime, https://github.com/dotnet/corefx
+
+Microsoft Edge WebView2 SDK 1.0.4129.50 (nur Windows)
+   Dateien:   Microsoft.Web.WebView2.Core.dll,
+              Microsoft.Web.WebView2.WinForms.dll, WebView2Loader.dll
+   Copyright: (C) Microsoft Corporation. All rights reserved.
+   Lizenz:    BSD-artig                licenses/WebView2.txt
+   Hinweise:  licenses/WebView2-third-party-notices.txt
+   Quelle:    https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4129.50
+
+
+NICHT MITGELIEFERT
+==================
+
+KeePass 2.x, Copyright (C) 2003-2026 Dominik Reichl, GPL-2.0-or-later
+   https://keepass.info/help/v2/license.html
+Microsoft Edge WebView2 Runtime (Windows), Bestandteil des Systems bzw. von
+   Microsoft zu beziehen, eigene Lizenzbedingungen
+fontconfig und Schriften (Linux), Bestandteile der jeweiligen Distribution
