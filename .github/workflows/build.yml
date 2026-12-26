@@ -1,0 +1,127 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  KEEPASS_VERSION: "2.57.1"
+  KEEPASS_SHA256: 63be7539a223bc217bc4c13403f1a61a7d54e4c5b5c8abd3c94b78dba161675a
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: KeePass laden
+        shell: pwsh
+        run: |
+          $url = "https://downloads.sourceforge.net/project/keepass/KeePass%202.x/$env:KEEPASS_VERSION/KeePass-$env:KEEPASS_VERSION.zip"
+          curl.exe -fsSL --retry 5 -o keepass.zip $url
+          if ((Get-FileHash keepass.zip).Hash -ne $env:KEEPASS_SHA256) { throw "Falsche Prüfsumme für KeePass" }
+          Expand-Archive keepass.zip artifacts-keepass
+      - name: Bauen und testen
+        shell: pwsh
+        run: .\build.ps1 -KeePassDir "$PWD\artifacts-keepass" -Test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-pdf
+          path: artifacts/windows-tests/beispiele/*.pdf
+      - name: Archiv packen
+        shell: pwsh
+        run: |
+          $version = ([xml](Get-Content src/KeePassPdfExport/KeePassPdfExport.csproj)).Project.PropertyGroup.Version
+          Compress-Archive dist/windows/KeePassPdfExport "KeePassPdfExport-$version-windows.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-windows
+          path: KeePassPdfExport-*-windows.zip
+          if-no-files-found: error
+
+  linux:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: fc44, image: "fedora:44" }
+          - { name: el10, image: "almalinux:10" }
+          - { name: el9, image: "almalinux:9" }
+    container: ${{ matrix.image }}
+    steps:
+      - name: Werkzeuge installieren
+        run: |
+          case "${{ matrix.name }}" in
+            el*) dnf -y install epel-release dnf-plugins-core && dnf config-manager --set-enabled crb ;;
+          esac
+          dnf -y install git tar gzip rpm-build rpmdevtools keepass mono-devel mono-winforms mono-mvc \
+            unzip fontconfig liberation-sans-fonts liberation-mono-fonts
+      - uses: actions/checkout@v4
+      - name: RPM bauen und testen
+        run: |
+          version=$(sed -n 's/^Version: *//p' packaging/rpm/keepass-pdfexport.spec)
+          rpmdev-setuptree
+          sources=$(rpm --eval '%{_sourcedir}')
+          git config --global --add safe.directory "$PWD"
+          git archive --prefix="KeePassPdfExport-$version/" -o "$sources/KeePassPdfExport-$version.tar.gz" HEAD
+          spectool -g -S -C "$sources" packaging/rpm/keepass-pdfexport.spec
+          rpmbuild -ba packaging/rpm/keepass-pdfexport.spec
+          mkdir release
+          cp "$(rpm --eval '%{_rpmdir}')"/noarch/*.rpm release/
+      # Gegen das älteste unterstützte KeePass gebaut, läuft die DLL auch mit allen neueren.
+      - name: Archiv für andere Distributionen
+        if: matrix.name == 'el9'
+        run: |
+          version=$(sed -n 's/^Version: *//p' packaging/rpm/keepass-pdfexport.spec)
+          NUPKG_DIR=$(rpm --eval '%{_sourcedir}') ./build-linux.sh
+          mv dist/linux "KeePassPdfExport-$version-linux"
+          tar czf "release/KeePassPdfExport-$version-linux.tar.gz" "KeePassPdfExport-$version-linux"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.name }}
+          path: release/*
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, linux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          path: release
+          merge-multiple: true
+      - name: Dateien an das Release anhängen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          grep -q "<Version>$version</Version>" src/KeePassPdfExport/KeePassPdfExport.csproj
+          grep -q "AssemblyFileVersion(\"$version.0\")" packaging/linux/AssemblyInfo.cs
+          grep -qx "Version: *$version" packaging/rpm/keepass-pdfexport.spec
+          awk -v v="$version" '/^## /{p=($2==v);next} p' CHANGELOG.md > notes.md
+          cd release
+          ls "KeePassPdfExport-$version-windows.zip" "KeePassPdfExport-$version-linux.tar.gz"
+          sha256sum -- *.zip *.gz *.rpm > SHA256SUMS.txt
+          # Auf der Website veröffentlicht: Dateien ergänzen. Nur Tag übertragen: Entwurf anlegen.
+          if body=$(gh release view "$GITHUB_REF_NAME" --json body --jq .body); then
+            gh release upload "$GITHUB_REF_NAME" --clobber ./*
+            if [ -z "$body" ]; then
+              gh release edit "$GITHUB_REF_NAME" --notes-file ../notes.md
+            fi
+          else
+            gh release create "$GITHUB_REF_NAME" --draft --title "KeePassPdfExport $version" --notes-file ../notes.md ./*
+          fi

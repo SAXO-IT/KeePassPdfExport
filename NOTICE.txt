@@ -1,0 +1,60 @@
+KeePassPdfExport
+Copyright (C) 2026 Stefan Hartung
+
+Dieses Programm ist freie Software. Es darf unter den Bedingungen der GNU
+General Public License, Version 3 oder (nach eigener Wahl) jeder späteren
+Version, weitergegeben und verändert werden (GPL-3.0-or-later). Es wird ohne
+jede Gewährleistung bereitgestellt. Der vollständige Text steht in LICENSE.txt.
+
+Quellcode: https://github.com/SAXO-IT/KeePassPdfExport
+
+KeePassPdfExport ist ein unabhängiges Projekt. Es ist weder mit KeePass noch
+mit den unten genannten Herstellern verbunden und wird von ihnen nicht
+unterstützt. Genannte Marken gehören ihren jeweiligen Inhabern.
+
+
+KOMPONENTEN VON DRITTEN
+=======================
+
+Die vollständigen Lizenztexte liegen im Ordner "licenses" bei.
+
+PDFsharp 6.2.4
+   Dateien:   PdfSharp-gdi.dll (Windows), PdfSharp.dll (Linux),
+              PdfSharp.System.dll, PdfSharp.Shared.dll
+   Copyright: (c) 2001-2026 empira Software GmbH, Troisdorf (Cologne Area), Germany
+   Lizenz:    MIT                      licenses/PDFsharp.txt
+   Quelle:    https://github.com/empira/PDFsharp
+   Enthält:   MD5Managed, Copyright (c) Microsoft Corporation,
+              geschrieben von Reid Borsuk und Jenny Zheng
+
+BigGustave (Bestandteil von PdfSharp.dll, nur Linux)
+   Lizenz:    Unlicense (Public Domain) licenses/BigGustave.txt
+
+QRCoder 1.6.0
+   Dateien:   QRCoder.dll
+   Copyright: (c) 2013-2018 Raffael Herrmann
+   Lizenz:    MIT                      licenses/QRCoder.txt
+   Quelle:    https://github.com/codebude/QRCoder
+
+.NET-Bibliotheken
+   Dateien:   Microsoft.Extensions.Logging.Abstractions.dll 8.0.3
+              Microsoft.Extensions.DependencyInjection.Abstractions.dll 8.0.2
+              System.Memory.dll 4.5.5
+              System.Buffers.dll 4.5.1
+              System.Numerics.Vectors.dll 4.5.0
+              System.Runtime.CompilerServices.Unsafe.dll 4.5.3
+              Microsoft.Bcl.AsyncInterfaces.dll 8.0.0 (Windows)
+              System.Threading.Tasks.Extensions.dll 4.5.4 (Windows)
+   Copyright: (c) .NET Foundation and Contributors
+   Lizenz:    MIT                      licenses/dotnet.txt
+   Hinweise:  licenses/dotnet-8.0-third-party-notices.txt
+              licenses/dotnet-4.5-third-party-notices.txt
+   Quelle:    https://github.com/dotnet/runtime, https://github.com/dotnet/corefx
+
+
+NICHT MITGELIEFERT
+==================
+
+KeePass 2.x, Copyright (C) 2003-2026 Dominik Reichl, GPL-2.0-or-later
+   https://keepass.info/help/v2/license.html
+fontconfig und Schriften (Linux), Bestandteile der jeweiligen Distribution
